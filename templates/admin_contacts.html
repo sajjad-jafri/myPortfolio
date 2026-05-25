@@ -1,0 +1,112 @@
+{% extends "base.html" %}
+{% block title %}Admin Contacts | Python Portfolio{% endblock %}
+{% block content %}
+<style>
+    .admin-hero {
+        border: 1px solid #bfdbfe;
+        border-radius: 14px;
+        padding: 20px;
+        background: linear-gradient(120deg, #eff6ff, #eef2ff 60%, #ecfeff);
+        margin-bottom: 20px;
+    }
+    .admin-grid {
+        display: grid;
+        gap: 14px;
+    }
+    .query-card {
+        border: 1px solid #dbeafe;
+        border-radius: 12px;
+        padding: 14px;
+        background: linear-gradient(160deg, #ffffff, #f8fbff);
+    }
+    .query-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-bottom: 8px;
+    }
+    .query-name {
+        font-weight: 700;
+        color: #0f172a;
+    }
+    .query-email {
+        color: #1d4ed8;
+        text-decoration: none;
+        font-weight: 600;
+    }
+    .query-email:hover {
+        text-decoration: underline;
+    }
+    .query-time {
+        color: #64748b;
+        font-size: 13px;
+    }
+    .query-message {
+        margin: 0;
+        white-space: pre-wrap;
+        color: #1f2937;
+    }
+    .query-actions {
+        margin-top: 12px;
+        display: flex;
+        justify-content: flex-end;
+    }
+    .delete-btn {
+        width: auto;
+        border: 0;
+        border-radius: 8px;
+        padding: 8px 12px;
+        background: linear-gradient(90deg, #dc2626, #b91c1c);
+        color: #fff;
+        font-weight: 700;
+        cursor: pointer;
+    }
+    .delete-btn:hover {
+        filter: brightness(1.06);
+    }
+    .empty {
+        border: 1px dashed #93c5fd;
+        background: #f8fbff;
+        border-radius: 12px;
+        padding: 18px;
+        color: #334155;
+    }
+</style>
+
+<section class="admin-hero">
+    <h1>Contact Inbox</h1>
+    <p class="muted">Total messages shown: <strong>{{ total }}</strong> (latest first)</p>
+    {% if protected %}
+    <p class="muted">This page is protected by `ADMIN_ACCESS_KEY`.</p>
+    {% endif %}
+</section>
+
+{% if contacts %}
+<section class="admin-grid">
+    {% for contact in contacts %}
+    <article class="query-card">
+        <div class="query-head">
+            <div>
+                <div class="query-name">#{{ contact.id }} - {{ contact.name }}</div>
+                <a href="mailto:{{ contact.email }}" class="query-email">{{ contact.email }}</a>
+            </div>
+            <div class="query-time">{{ contact.created_at }}</div>
+        </div>
+        <p class="query-message">{{ contact.message }}</p>
+        <div class="query-actions">
+            <form method="post" action="{{ url_for('admin_contacts_delete', contact_id=contact.id) }}" onsubmit="return confirm('Delete this message permanently?');">
+                {% if admin_key %}
+                <input type="hidden" name="key" value="{{ admin_key }}">
+                {% endif %}
+                <button type="submit" class="delete-btn">Delete</button>
+            </form>
+        </div>
+    </article>
+    {% endfor %}
+</section>
+{% else %}
+<div class="empty">No contact messages yet. Submit one from the Contact page and it will appear here.</div>
+{% endif %}
+{% endblock %}
+

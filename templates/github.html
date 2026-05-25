@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% block title %}GitHub Integration | Python Portfolio{% endblock %}
+{% block content %}
+<h1>GitHub Integration</h1>
+<form method="get" action="/github" class="card" style="max-width: 500px; margin-bottom: 16px;">
+    <label>GitHub Username</label>
+    <input type="text" name="username" value="{{ username }}" placeholder="octocat">
+    <button type="submit">Load Repositories</button>
+</form>
+
+{% if repos %}
+<div class="grid">
+    {% for repo in repos %}
+    <div class="card">
+        <h3><a href="{{ repo.url }}" target="_blank">{{ repo.name }}</a></h3>
+        <p>{{ repo.description }}</p>
+        <p class="muted">Stars: {{ repo.stars }}</p>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<p class="muted">No repositories found or GitHub API is not reachable right now.</p>
+{% endif %}
+{% endblock %}
+

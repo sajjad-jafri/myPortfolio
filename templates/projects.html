@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block title %}Projects | Python Portfolio{% endblock %}
+{% block content %}
+<style>
+    .projects-hero {
+        border: 1px solid #bfdbfe;
+        border-radius: 14px;
+        padding: 24px;
+        background: linear-gradient(120deg, #eff6ff, #eef2ff 60%, #ecfeff);
+    }
+    .projects-kicker {
+        margin: 0 0 8px;
+        color: #1d4ed8;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+    }
+    .projects-title {
+        margin: 0;
+        font-size: 34px;
+        color: #0f172a;
+    }
+    .projects-sub {
+        margin: 10px 0 0;
+        max-width: 760px;
+        color: #334155;
+        font-size: 17px;
+    }
+    .projects-grid {
+        margin-top: 28px;
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 16px;
+    }
+    .project-card {
+        border: 1px solid #dbeafe;
+        border-radius: 14px;
+        padding: 18px;
+        background: linear-gradient(160deg, #ffffff, #f8fbff);
+        transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .project-card:hover {
+        transform: translateY(-4px);
+        border-color: #93c5fd;
+        box-shadow: 0 14px 30px rgba(37, 99, 235, 0.14);
+    }
+    .project-card:nth-child(2n) {
+        background: linear-gradient(160deg, #ffffff, #f5f3ff);
+        border-color: #ddd6fe;
+    }
+    .project-card:nth-child(3n) {
+        background: linear-gradient(160deg, #ffffff, #ecfeff);
+        border-color: #bae6fd;
+    }
+    .project-badge {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        font-size: 12px;
+        font-weight: 700;
+        color: #1d4ed8;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+    }
+    .project-tech {
+        margin: 0 0 8px;
+        color: #334155;
+        font-size: 14px;
+    }
+    .project-status {
+        margin: 0;
+        color: #475569;
+        font-size: 14px;
+        font-weight: 600;
+    }
+    .project-link {
+        display: inline-block;
+        margin-top: 12px;
+        text-decoration: none;
+        font-weight: 700;
+        color: #ffffff;
+        background: linear-gradient(90deg, #2563eb, #7c3aed);
+        padding: 9px 13px;
+        border-radius: 9px;
+        box-shadow: 0 8px 18px rgba(79, 70, 229, 0.2);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .project-link:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 12px 22px rgba(79, 70, 229, 0.26);
+    }
+    .projects-cta {
+        margin-top: 28px;
+        border: 1px solid #a5b4fc;
+        border-radius: 14px;
+        background: linear-gradient(135deg, #eef2ff, #eff6ff);
+        padding: 20px;
+    }
+    .projects-cta h2 {
+        margin-bottom: 10px;
+        color: #312e81;
+    }
+    @media (max-width: 900px) {
+        .projects-title { font-size: 28px; }
+    }
+</style>
+
+<section class="projects-hero">
+    <p class="projects-kicker">Featured Portfolio Work</p>
+    <h1 class="projects-title">Projects That Solve Real Business Problems</h1>
+    <p class="projects-sub">Each project demonstrates practical backend engineering, clean data handling, and user-friendly web delivery with Python, Pandas, and Flask.</p>
+</section>
+
+<section class="projects-grid">
+    {% for project in projects %}
+    <article class="project-card" id="{{ project.slug }}">
+        <span class="project-badge">Project</span>
+        <h3>{{ project.title }}</h3>
+        <p>{{ project.description }}</p>
+        <p class="project-tech"><strong>Stack:</strong> {{ project.tech|join(', ') }}</p>
+        <p class="project-status">{{ project.status }}</p>
+
+        {% if project.slug == 'dashboard' %}
+        <a href="/dashboard" class="project-link">Open Dashboard Demo</a>
+        {% elif project.slug == 'receipt' %}
+        <a href="/receipt" class="project-link">Generate PDF Receipt</a>
+        {% elif project.slug == 'expenses' %}
+        <a href="/expenses" class="project-link">Open Expense Tracker</a>
+        {% elif project.slug == 'pipeline' %}
+        <a href="/pipeline" class="project-link">Open Pipeline Insights</a>
+        {% elif project.slug == 'ml-lite' %}
+        <a href="/ml-lite" class="project-link">Open Prediction Demo</a>
+        {% endif %}
+    </article>
+    {% endfor %}
+</section>
+
+<section class="projects-cta">
+    <h2>Need a Similar Solution for Your Business?</h2>
+    <p>I can build a custom version tailored to your workflow, data model, and reporting goals.</p>
+    <a href="/contact" class="project-link">Start a Project Discussion</a>
+</section>
+{% endblock %}
+

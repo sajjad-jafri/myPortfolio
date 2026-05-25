@@ -1,0 +1,328 @@
+{% extends "base.html" %}
+{% block title %}Home | Python Portfolio{% endblock %}
+{% block content %}
+<style>
+    .hero {
+        display: grid;
+        grid-template-columns: minmax(280px, 1.1fr) minmax(320px, 1fr);
+        gap: 24px;
+        align-items: center;
+        padding: 20px;
+        background: linear-gradient(120deg, #eff6ff, #ecfeff);
+        border: 1px solid #bfdbfe;
+        overflow: hidden;
+    }
+    .hero-visual {
+        border-radius: 14px;
+        width: 100%;
+        box-shadow: 0 16px 34px rgba(30, 58, 138, 0.22);
+        animation: heroImageIn 0.9s ease-out both;
+    }
+    .hero-copy {
+        animation: heroCopyIn 0.85s ease-out both;
+    }
+    .intro-hello {
+        margin: 0 0 10px;
+        color: #1d4ed8;
+        font-weight: 700;
+        letter-spacing: 0.3px;
+        animation: riseFade 0.75s ease-out both;
+    }
+    .hero-title {
+        font-size: 34px;
+        line-height: 1.2;
+        margin: 0 0 8px;
+    }
+    .typing-line {
+        margin: 0 0 12px;
+        color: #0f172a;
+        font-size: 20px;
+        font-weight: 700;
+        min-height: 32px;
+    }
+    .typed-role {
+        color: #2563eb;
+        border-right: 2px solid #2563eb;
+        padding-right: 2px;
+        white-space: nowrap;
+    }
+    .hero-sub {
+        font-size: 17px;
+        margin-top: 0;
+    }
+    .hero-cta {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        margin-top: 14px;
+    }
+    .btn-primary,
+    .btn-dark {
+        display: inline-block;
+        color: #fff;
+        text-decoration: none;
+        padding: 10px 14px;
+        border-radius: 8px;
+    }
+    .btn-primary { background: #2563eb; }
+    .btn-dark { background: #111827; }
+    .section-title {
+        margin-top: 0;
+        margin-bottom: 12px;
+        font-size: 27px;
+        color: #0f172a;
+        position: relative;
+        padding-bottom: 8px;
+    }
+    .section-title::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        bottom: 0;
+        width: 110px;
+        height: 3px;
+        border-radius: 999px;
+        background: linear-gradient(90deg, #2563eb, rgba(37, 99, 235, 0));
+    }
+    .showcase-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 14px;
+        margin-bottom: 0;
+    }
+    .content-section {
+        margin-top: 56px;
+    }
+    .content-section:first-of-type {
+        margin-top: 36px;
+    }
+    .showcase-card {
+        border: 1px solid #dbeafe;
+        border-radius: 12px;
+        padding: 16px;
+        background: linear-gradient(160deg, #ffffff, #f8fbff);
+        transition: transform 0.24s ease, box-shadow 0.24s ease, border-color 0.24s ease;
+    }
+    .showcase-card:hover {
+        transform: translateY(-4px);
+        border-color: #93c5fd;
+        box-shadow: 0 10px 24px rgba(37, 99, 235, 0.14);
+    }
+    .project-grid .showcase-card {
+        border-color: #d8d4fe;
+        background: linear-gradient(160deg, #ffffff, #f7f5ff);
+    }
+    .project-grid .showcase-card:hover {
+        border-color: #a78bfa;
+        box-shadow: 0 10px 24px rgba(124, 58, 237, 0.14);
+    }
+    .showcase-icon {
+        display: inline-block;
+        font-size: 13px;
+        font-weight: 700;
+        color: #1d4ed8;
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        padding: 4px 10px;
+        border-radius: 999px;
+        margin-bottom: 8px;
+    }
+    .project-grid .showcase-icon {
+        color: #6d28d9;
+        background: #f5f3ff;
+        border-color: #ddd6fe;
+    }
+    .project-link {
+        display: inline-block;
+        margin-top: 10px;
+        text-decoration: none;
+        font-weight: 600;
+        color: #fff;
+        background: linear-gradient(90deg, #7c3aed, #2563eb);
+        padding: 8px 12px;
+        border-radius: 8px;
+        box-shadow: 0 6px 16px rgba(79, 70, 229, 0.24);
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+    .project-link:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.3);
+    }
+    .reasons {
+        margin-top: 0;
+        border: 1px solid #a5b4fc;
+        background: linear-gradient(125deg, #eef2ff, #eff6ff);
+        border-radius: 14px;
+        padding: 18px;
+        box-shadow: 0 14px 28px rgba(79, 70, 229, 0.12);
+    }
+    .reasons h2 {
+        margin-bottom: 10px;
+        color: #312e81;
+    }
+    .reason-list {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 12px;
+        list-style: none;
+        padding: 0;
+        margin: 0;
+    }
+    .reason-list li {
+        background: linear-gradient(145deg, #eef2ff, #e0e7ff);
+        border: 1px solid #a5b4fc;
+        border-radius: 12px;
+        padding: 12px 14px 12px 40px;
+        margin: 0;
+        position: relative;
+        box-shadow: 0 10px 20px rgba(79, 70, 229, 0.14);
+        transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+    }
+    .reason-list li::before {
+        content: "";
+        position: absolute;
+        left: 14px;
+        top: 50%;
+        width: 14px;
+        height: 14px;
+        transform: translateY(-50%);
+        border-radius: 999px;
+        background: radial-gradient(circle at 30% 30%, #ffffff, #60a5fa);
+        box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.2);
+    }
+    .reason-list li:hover {
+        transform: translateY(-2px);
+        border-color: #818cf8;
+        box-shadow: 0 14px 24px rgba(79, 70, 229, 0.22);
+    }
+    .reason-list li:nth-child(2) {
+        background: linear-gradient(145deg, #ecfeff, #dbeafe);
+        border-color: #93c5fd;
+    }
+    .reason-list li:nth-child(3) {
+        background: linear-gradient(145deg, #f5f3ff, #e9d5ff);
+        border-color: #c4b5fd;
+    }
+    @keyframes riseFade {
+        from { opacity: 0; transform: translateY(16px); }
+        to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes heroImageIn {
+        from { opacity: 0; transform: translateX(-24px) scale(0.98); }
+        to { opacity: 1; transform: translateX(0) scale(1); }
+    }
+    @keyframes heroCopyIn {
+        from { opacity: 0; transform: translateX(24px); }
+        to { opacity: 1; transform: translateX(0); }
+    }
+    @media (max-width: 900px) {
+        .hero { grid-template-columns: 1fr; }
+        .hero-title { font-size: 28px; }
+    }
+</style>
+
+<section class="card hero">
+    <div>
+        <img src="{{ url_for('static', filename='images/ai-python-hero.svg') }}" alt="AI Python developer visual" class="hero-visual">
+    </div>
+
+    <div class="hero-copy">
+        <p class="intro-hello">Hello, I'm Sajjad</p>
+        <h1 class="hero-title">I build intelligent software that moves business faster.</h1>
+        <p class="typing-line">I am a <span id="typed-role" class="typed-role"></span></p>
+        <p class="hero-sub">From automation tools to data-rich platforms, I turn ideas into reliable products clients can trust.</p>
+        <div class="hero-cta">
+            <a href="/projects" class="btn-primary">View Work</a>
+            <a href="/contact" class="btn-dark">Book a Free Consultation</a>
+        </div>
+    </div>
+</section>
+
+<script>
+(() => {
+    const target = document.getElementById('typed-role');
+    if (!target) {
+        return;
+    }
+
+    const roles = ['Automation Architect', 'Data Product Builder', 'AI Workflow Engineer'];
+    let roleIndex = 0;
+    let charIndex = 0;
+    let deleting = false;
+
+    function tick() {
+        const word = roles[roleIndex];
+        if (!deleting) {
+            charIndex += 1;
+            target.textContent = word.slice(0, charIndex);
+            if (charIndex === word.length) {
+                deleting = true;
+                setTimeout(tick, 1200);
+                return;
+            }
+            setTimeout(tick, 90);
+            return;
+        }
+
+        charIndex -= 1;
+        target.textContent = word.slice(0, charIndex);
+        if (charIndex === 0) {
+            deleting = false;
+            roleIndex = (roleIndex + 1) % roles.length;
+            setTimeout(tick, 240);
+            return;
+        }
+        setTimeout(tick, 45);
+    }
+
+    tick();
+})();
+</script>
+
+<section class="content-section">
+    <h2 class="section-title">How I Help Clients</h2>
+    <div class="showcase-grid help-grid">
+        <div class="showcase-card">
+            <span class="showcase-icon">Service</span>
+            <h3>Custom Business Tools</h3>
+            <p>Internal systems for finance, operations, and reporting that reduce manual work.</p>
+        </div>
+        <div class="showcase-card">
+            <span class="showcase-icon">Analytics</span>
+            <h3>Analytics Dashboards</h3>
+            <p>Simple, clear dashboards that track trends, performance, and key business KPIs.</p>
+        </div>
+        <div class="showcase-card">
+            <span class="showcase-icon">Integration</span>
+            <h3>API Integrations</h3>
+            <p>Back-end services that connect data sources and automate repetitive processes.</p>
+        </div>
+    </div>
+ </section>
+
+<section class="content-section">
+    <h2 class="section-title">Selected Work</h2>
+    <div class="showcase-grid project-grid">
+        {% for project in projects %}
+        <div class="showcase-card">
+            <span class="showcase-icon">Project</span>
+            <h3>{{ project.title }}</h3>
+            <p>{{ project.description }}</p>
+            <a href="{{ project.target_url }}" class="project-link">See Details</a>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="content-section">
+    <div class="reasons">
+        <h2>Why Clients Choose Me</h2>
+        <ul class="reason-list">
+            <li>Clear communication and milestone-based delivery</li>
+            <li>Business-first solutions, not just code</li>
+            <li>Scalable architecture for future growth</li>
+        </ul>
+    </div>
+</section>
+{% endblock %}
+

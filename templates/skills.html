@@ -1,0 +1,145 @@
+{% extends "base.html" %}
+{% block title %}Skills | Python Portfolio{% endblock %}
+{% block content %}
+<style>
+    .skills-hero {
+        border: 1px solid #bfdbfe;
+        border-radius: 14px;
+        padding: 24px;
+        background: linear-gradient(120deg, #eff6ff, #eef2ff 60%, #ecfeff);
+    }
+    .skills-kicker {
+        margin: 0 0 8px;
+        color: #1d4ed8;
+        font-weight: 700;
+    }
+    .skills-title {
+        margin: 0;
+        font-size: 34px;
+        color: #0f172a;
+    }
+    .skills-sub {
+        margin: 10px 0 0;
+        max-width: 780px;
+        color: #334155;
+        font-size: 17px;
+    }
+    .skills-section {
+        margin-top: 28px;
+    }
+    .skills-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 14px;
+        margin-top: 12px;
+    }
+    .skills-card {
+        border: 1px solid #dbeafe;
+        border-radius: 12px;
+        padding: 16px;
+        background: linear-gradient(160deg, #ffffff, #f8fbff);
+        transition: transform 0.22s ease, box-shadow 0.22s ease;
+    }
+    .skills-card:hover {
+        transform: translateY(-3px);
+        box-shadow: 0 12px 24px rgba(37, 99, 235, 0.14);
+    }
+    .skills-card:nth-child(2n) {
+        border-color: #ddd6fe;
+        background: linear-gradient(160deg, #ffffff, #f5f3ff);
+    }
+    .skills-tag {
+        display: inline-block;
+        margin-bottom: 8px;
+        padding: 4px 10px;
+        border-radius: 999px;
+        border: 1px solid #bfdbfe;
+        background: #eff6ff;
+        color: #1d4ed8;
+        font-size: 12px;
+        font-weight: 700;
+    }
+    .stack-card {
+        margin-top: 24px;
+        border: 1px solid #a5b4fc;
+        border-radius: 14px;
+        padding: 18px;
+        background: linear-gradient(135deg, #eef2ff, #eff6ff);
+        color: #312e81;
+    }
+    .section-title {
+        margin: 0;
+        font-size: 28px;
+        color: #0f172a;
+    }
+    @media (max-width: 900px) {
+        .skills-title { font-size: 28px; }
+        .section-title { font-size: 24px; }
+    }
+</style>
+
+<section class="skills-hero">
+    <p class="skills-kicker">Skills & Expertise</p>
+    <h1 class="skills-title">How I Use Python to Build Business Value</h1>
+    <p class="skills-sub">I combine backend engineering, data processing, and practical UI design to deliver products that reduce manual work and improve decision-making.</p>
+</section>
+
+<section class="skills-section">
+    <h2 class="section-title">Core Capabilities</h2>
+    <div class="skills-grid">
+        <article class="skills-card">
+            <span class="skills-tag">Data</span>
+            <h3>Data Analysis with Pandas</h3>
+            <p>Clean messy CSV/Excel data, transform columns, build summaries, and create reporting-ready datasets.</p>
+        </article>
+        <article class="skills-card">
+            <span class="skills-tag">Web</span>
+            <h3>Flask Web Applications</h3>
+            <p>Build custom dashboards, admin tools, client portals, and internal workflow systems.</p>
+        </article>
+        <article class="skills-card">
+            <span class="skills-tag">API</span>
+            <h3>REST API Development</h3>
+            <p>Create API endpoints for analytics, integration, and automation between business systems.</p>
+        </article>
+        <article class="skills-card">
+            <span class="skills-tag">Automation</span>
+            <h3>Automation & ETL Pipelines</h3>
+            <p>Fetch data from APIs, clean and validate it, store in databases, and schedule repeatable jobs.</p>
+        </article>
+    </div>
+</section>
+
+<section class="skills-section">
+    <h2 class="section-title">Where I Use Python</h2>
+    <div class="skills-grid">
+        <article class="skills-card">
+            <span class="skills-tag">Reporting</span>
+            <h3>Sales Reporting</h3>
+            <p>Daily and monthly revenue trends, top products, regional performance, and growth insights.</p>
+        </article>
+        <article class="skills-card">
+            <span class="skills-tag">Finance</span>
+            <h3>Finance Tracking</h3>
+            <p>Expense categorization, budget checks, anomaly detection, and cleaner bookkeeping workflows.</p>
+        </article>
+        <article class="skills-card">
+            <span class="skills-tag">Operations</span>
+            <h3>Operations Monitoring</h3>
+            <p>Track internal process metrics, lead times, completion rates, and team performance KPIs.</p>
+        </article>
+        <article class="skills-card">
+            <span class="skills-tag">Dashboards</span>
+            <h3>Client Dashboards</h3>
+            <p>Interactive dashboards that turn technical data into simple visual insights for non-technical users.</p>
+        </article>
+    </div>
+</section>
+
+<section class="stack-card">
+    <h2>Core Stack</h2>
+    <p><strong>Languages/Tools:</strong> Python, SQL, Pandas, Flask, SQLite, Chart.js</p>
+    <p><strong>Delivery Focus:</strong> Clean backend logic, maintainable code, and business-friendly UI.</p>
+</section>
+{% endblock %}
+

@@ -1,0 +1,72 @@
+<svg width="1200" height="900" viewBox="0 0 1200 900" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="canvas" x1="90" y1="70" x2="1080" y2="810" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0B1120"/>
+      <stop offset="1" stop-color="#1E1B4B"/>
+    </linearGradient>
+    <linearGradient id="panel" x1="180" y1="180" x2="1020" y2="680" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#0F172A"/>
+      <stop offset="1" stop-color="#111827"/>
+    </linearGradient>
+    <linearGradient id="accentBlue" x1="200" y1="260" x2="700" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#38BDF8" stop-opacity="0.95"/>
+      <stop offset="1" stop-color="#2563EB" stop-opacity="0.3"/>
+    </linearGradient>
+    <linearGradient id="accentPurple" x1="560" y1="170" x2="1020" y2="640" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#A78BFA" stop-opacity="0.92"/>
+      <stop offset="1" stop-color="#22D3EE" stop-opacity="0.2"/>
+    </linearGradient>
+    <filter id="softBlur" x="0" y="0" width="1200" height="900" filterUnits="userSpaceOnUse" color-interpolation-filters="sRGB">
+      <feGaussianBlur stdDeviation="44"/>
+    </filter>
+  </defs>
+
+  <rect x="42" y="36" width="1116" height="828" rx="34" fill="url(#canvas)"/>
+
+  <g filter="url(#softBlur)">
+    <circle cx="320" cy="260" r="180" fill="url(#accentBlue)"/>
+    <circle cx="840" cy="250" r="170" fill="url(#accentPurple)"/>
+  </g>
+
+  <rect x="132" y="124" width="936" height="652" rx="28" fill="url(#panel)" stroke="#334155"/>
+
+  <rect x="174" y="170" width="420" height="272" rx="18" fill="#0B1220" stroke="#1E293B"/>
+  <rect x="200" y="202" width="132" height="20" rx="10" fill="#1E293B"/>
+  <rect x="344" y="202" width="112" height="20" rx="10" fill="#1E293B"/>
+  <rect x="470" y="202" width="96" height="20" rx="10" fill="#1E293B"/>
+  <rect x="200" y="252" width="232" height="13" rx="6" fill="#334155"/>
+  <rect x="200" y="278" width="300" height="13" rx="6" fill="#334155"/>
+  <rect x="200" y="304" width="178" height="13" rx="6" fill="#334155"/>
+  <rect x="200" y="350" width="366" height="56" rx="12" fill="#111827" stroke="#1D4ED8"/>
+  <text x="222" y="386" fill="#93C5FD" font-size="22" font-family="Arial, Helvetica, sans-serif" font-weight="700">model.predict(dataset)</text>
+
+  <rect x="620" y="170" width="406" height="360" rx="18" fill="#0B1220" stroke="#1F2937"/>
+  <rect x="650" y="204" width="220" height="12" rx="6" fill="#334155"/>
+  <rect x="650" y="228" width="156" height="10" rx="5" fill="#334155"/>
+
+  <path d="M650 304 C700 252, 790 252, 842 304" stroke="#22D3EE" stroke-width="12" stroke-linecap="round"/>
+  <path d="M650 340 C706 388, 786 388, 842 340" stroke="#38BDF8" stroke-width="12" stroke-linecap="round"/>
+  <path d="M650 376 C716 326, 774 326, 842 376" stroke="#A78BFA" stroke-width="12" stroke-linecap="round"/>
+
+  <rect x="620" y="548" width="406" height="182" rx="18" fill="#0B1220" stroke="#1F2937"/>
+  <rect x="654" y="584" width="338" height="18" rx="9" fill="#1E293B"/>
+  <rect x="654" y="618" width="282" height="14" rx="7" fill="#334155"/>
+  <rect x="654" y="646" width="248" height="14" rx="7" fill="#334155"/>
+  <rect x="654" y="672" width="192" height="14" rx="7" fill="#334155"/>
+
+  <circle cx="266" cy="585" r="92" fill="#0B1220" stroke="#334155"/>
+  <circle cx="266" cy="585" r="62" fill="#111827" stroke="#22D3EE" stroke-width="3"/>
+  <circle cx="266" cy="585" r="16" fill="#93C5FD"/>
+  <path d="M266 493 L266 462" stroke="#38BDF8" stroke-width="4"/>
+  <path d="M266 708 L266 677" stroke="#38BDF8" stroke-width="4"/>
+  <path d="M174 585 L143 585" stroke="#38BDF8" stroke-width="4"/>
+  <path d="M389 585 L358 585" stroke="#38BDF8" stroke-width="4"/>
+  <path d="M203 522 L181 500" stroke="#38BDF8" stroke-width="4"/>
+  <path d="M351 670 L329 648" stroke="#38BDF8" stroke-width="4"/>
+  <path d="M203 648 L181 670" stroke="#38BDF8" stroke-width="4"/>
+  <path d="M351 500 L329 522" stroke="#38BDF8" stroke-width="4"/>
+
+  <text x="426" y="628" fill="#BFDBFE" font-size="38" font-family="Arial, Helvetica, sans-serif" font-weight="700">Python Intelligence Studio</text>
+  <text x="426" y="668" fill="#64748B" font-size="24" font-family="Arial, Helvetica, sans-serif">Data Engineering - Automation - API Products</text>
+</svg>
+

@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}Python Portfolio{% endblock %}</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        body { font-family: "Inter", "Segoe UI", Arial, sans-serif; margin: 0; background: #f6f8fb; color: #1f2937; line-height: 1.65; }
+        nav { background: #111827; padding: 16px 30px; display: flex; align-items: center; justify-content: space-between; gap: 20px; }
+        .brand { display: flex; align-items: center; gap: 10px; color: #f9fafb; text-decoration: none; }
+        .brand-logo { width: 34px; height: 34px; border-radius: 50%; background: linear-gradient(135deg, #2563eb, #06b6d4); display: grid; place-items: center; font-weight: 700; font-size: 13px; }
+        .brand-text { font-family: "Plus Jakarta Sans", "Inter", sans-serif; font-weight: 700; letter-spacing: 0.2px; }
+        .nav-links { display: flex; align-items: center; gap: 30px; }
+        .nav-item { color: #f9fafb; text-decoration: none; position: relative; padding-bottom: 7px; }
+        .nav-item:hover { color: #93c5fd; }
+        .nav-item::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: -1px;
+            width: 70%;
+            height: 2px;
+            border-radius: 999px;
+            transform: translateX(-50%) scaleX(0);
+            transform-origin: center;
+            transition: transform 0.24s ease;
+            background: linear-gradient(90deg, rgba(147, 197, 253, 0), rgba(147, 197, 253, 1), rgba(147, 197, 253, 0));
+        }
+        .nav-item:hover::after,
+        .nav-item.is-active::after { transform: translateX(-50%) scaleX(1); }
+        .nav-item.is-active { color: #bfdbfe; }
+        .brand { animation: navFadeDown 0.55s ease-out both; }
+        .nav-links .nav-item { animation: navFadeDown 0.55s ease-out both; }
+        .nav-links .nav-item:nth-child(1) { animation-delay: 0.08s; }
+        .nav-links .nav-item:nth-child(2) { animation-delay: 0.16s; }
+        .nav-links .nav-item:nth-child(3) { animation-delay: 0.24s; }
+        .nav-links .nav-item:nth-child(4) { animation-delay: 0.32s; }
+        .nav-links .nav-item:nth-child(5) { animation-delay: 0.40s; }
+        @keyframes navFadeDown {
+            from { opacity: 0; transform: translateY(-10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        main { max-width: 1120px; margin: 28px auto; background: #ffffff; border-radius: 12px; padding: 30px; }
+        h1, h2, h3 { font-family: "Plus Jakarta Sans", "Inter", sans-serif; margin-top: 0; line-height: 1.28; }
+        p { margin: 0 0 12px; }
+        ul { padding-left: 22px; }
+        li { margin-bottom: 6px; }
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 18px; }
+        .card { border: 1px solid #e5e7eb; border-radius: 10px; padding: 18px; background: #fcfcfd; }
+        .muted { color: #6b7280; }
+        .flash-success { background: #ecfdf5; border: 1px solid #10b981; padding: 12px; border-radius: 8px; margin-bottom: 14px; }
+        .flash-error { background: #fef2f2; border: 1px solid #ef4444; padding: 12px; border-radius: 8px; margin-bottom: 14px; }
+        input, select, textarea, button { padding: 8px; margin: 4px 0; width: 100%; box-sizing: border-box; }
+        button { background: #2563eb; color: white; border: 0; border-radius: 6px; cursor: pointer; }
+        table { border-collapse: collapse; width: 100%; margin-top: 10px; }
+        th, td { border: 1px solid #d1d5db; padding: 8px; text-align: left; font-size: 14px; }
+        .row { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 16px; }
+    </style>
+</head>
+<body>
+<nav>
+    <a href="/" class="brand" aria-label="Portfolio Home">
+        <span class="brand-logo">PF</span>
+        <span class="brand-text">Portfolio</span>
+    </a>
+
+    <div class="nav-links">
+        <a href="/" class="nav-item" data-route="/">Home</a>
+        <a href="/about" class="nav-item" data-route="/about">About</a>
+        <a href="/skills" class="nav-item" data-route="/skills">Skills</a>
+        <a href="/projects" class="nav-item" data-route="/projects">Projects</a>
+        <a href="/contact" class="nav-item" data-route="/contact">Contact</a>
+    </div>
+</nav>
+<main>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+        {% if messages %}
+            {% for category, message in messages %}
+                <div class="flash-{{ category }}">{{ message }}</div>
+            {% endfor %}
+        {% endif %}
+    {% endwith %}
+    {% block content %}{% endblock %}
+</main>
+<script>
+(() => {
+    const navItems = Array.from(document.querySelectorAll('.nav-links .nav-item'));
+    const path = window.location.pathname.replace(/\/+$/, '') || '/';
+
+    navItems.forEach((item) => item.classList.remove('is-active'));
+
+    const activeItem = navItems.find((item) => item.dataset.route === path);
+
+    if (activeItem) {
+        activeItem.classList.add('is-active');
+    }
+})();
+</script>
+</body>
+</html>
+

@@ -1,0 +1,118 @@
+{% extends "base.html" %}
+{% block title %}Dashboard | Python Portfolio{% endblock %}
+{% block content %}
+<h1>Data Analytics Dashboard</h1>
+<p>Upload a CSV, run automatic Pandas cleaning, then explore filters, summaries, and charts.</p>
+
+<form method="post" enctype="multipart/form-data" class="card" style="max-width: 600px; margin-bottom: 16px;">
+    <label>Upload CSV</label>
+    <input type="file" name="dataset" accept=".csv" required>
+    <button type="submit">Upload and Clean</button>
+</form>
+
+{% if has_data %}
+<div class="card" style="margin-bottom: 16px;">
+    <h2>Filters</h2>
+    <form method="get" action="/dashboard">
+        <label>Filter Column</label>
+        <select name="filter_column">
+            <option value="">No Filter</option>
+            {% for col in columns %}
+            <option value="{{ col }}" {% if col == filter_column %}selected{% endif %}>{{ col }}</option>
+            {% endfor %}
+        </select>
+
+        <label>Filter Value (contains)</label>
+        <input type="text" name="filter_value" value="{{ filter_value }}">
+
+        <label>Numeric Column for Trend Chart</label>
+        <select name="numeric_column">
+            {% for col in numeric_columns %}
+            <option value="{{ col }}" {% if col == selected_numeric %}selected{% endif %}>{{ col }}</option>
+            {% endfor %}
+        </select>
+
+        <button type="submit">Apply Filters</button>
+    </form>
+</div>
+
+<div class="grid" style="margin-bottom: 16px;">
+    <div class="card"><strong>Rows:</strong> {{ summary.rows }}</div>
+    <div class="card"><strong>Columns:</strong> {{ summary.columns }}</div>
+    <div class="card"><strong>Missing Values:</strong> {{ summary.missing_values }}</div>
+    <div class="card"><strong>Numeric Fields:</strong> {{ summary.numeric_columns }}</div>
+</div>
+
+<div class="row" style="margin-bottom: 16px;">
+    <div class="card">
+        <h3>Trend</h3>
+        <canvas id="lineChart"></canvas>
+    </div>
+    <div class="card">
+        <h3>Top Categories</h3>
+        <canvas id="barChart"></canvas>
+    </div>
+</div>
+
+<div class="card">
+    <h3>Preview (First 15 Rows)</h3>
+    {% if preview %}
+    <table>
+        <thead>
+            <tr>
+                {% for col in columns %}
+                <th>{{ col }}</th>
+                {% endfor %}
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in preview %}
+            <tr>
+                {% for col in columns %}
+                <td>{{ row[col] }}</td>
+                {% endfor %}
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% endif %}
+</div>
+
+<script>
+const lineCtx = document.getElementById('lineChart');
+if (lineCtx) {
+    new Chart(lineCtx, {
+        type: 'line',
+        data: {
+            labels: {{ line_labels|tojson }},
+            datasets: [{
+                label: '{{ selected_numeric }}',
+                data: {{ line_values|tojson }},
+                borderColor: '#2563eb',
+                backgroundColor: '#93c5fd',
+                tension: 0.2
+            }]
+        }
+    });
+}
+
+const barCtx = document.getElementById('barChart');
+if (barCtx) {
+    new Chart(barCtx, {
+        type: 'bar',
+        data: {
+            labels: {{ bar_labels|tojson }},
+            datasets: [{
+                label: 'Count',
+                data: {{ bar_values|tojson }},
+                backgroundColor: '#10b981'
+            }]
+        }
+    });
+}
+</script>
+{% else %}
+<p class="muted">No dataset yet. Upload a CSV file to start analysis.</p>
+{% endif %}
+{% endblock %}
+

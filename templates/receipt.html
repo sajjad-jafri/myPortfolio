@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block title %}PDF Receipt App | Python Portfolio{% endblock %}
+{% block content %}
+<h1>PDF Receipt App</h1>
+<p class="muted">Enter order details and download a professional PDF receipt instantly.</p>
+
+<form method="post" class="card" style="max-width: 700px;">
+    <label>Customer Name</label>
+    <input type="text" name="customer" placeholder="Acme Ltd" required>
+
+    <label>Item / Service</label>
+    <input type="text" name="item" placeholder="Website Maintenance" required>
+
+    <label>Quantity</label>
+    <input type="number" name="quantity" min="1" step="1" value="1" required>
+
+    <label>Unit Price</label>
+    <input type="number" name="price" min="0" step="0.01" value="0" required>
+
+    <button type="submit">Generate Preview</button>
+</form>
+
+{% if preview_url %}
+<div class="card" style="margin-top: 24px;">
+    <h2>Receipt Preview</h2>
+    <p class="muted">Preview first, then click download. This receipt is marked as a demo-only portfolio document.</p>
+    <iframe src="{{ preview_url }}" title="PDF Receipt Preview" style="width: 100%; height: 600px; border: 1px solid #cbd5e1; border-radius: 8px;"></iframe>
+    <div style="margin-top: 12px;">
+        <a href="{{ download_url }}" style="display: inline-block; text-decoration: none; background: #2563eb; color: #fff; padding: 10px 14px; border-radius: 8px;">Download PDF</a>
+    </div>
+</div>
+{% endif %}
+{% endblock %}
+

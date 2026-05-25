@@ -1,0 +1,70 @@
+{% extends "base.html" %}
+{% block title %}Data Pipeline | Python Portfolio{% endblock %}
+{% block content %}
+<h1>Daily Data Pipeline</h1>
+<p>This ETL workflow fetches exchange-rate data, cleans it with Pandas, and stores it in SQLite.</p>
+
+<form method="post" action="/pipeline/run" class="card" style="max-width: 420px; margin-bottom: 16px;">
+    <button type="submit">Run Pipeline Now</button>
+</form>
+
+<div class="card" style="margin-bottom: 16px;">
+    <h3>Trend Insights</h3>
+    <canvas id="pipelineChart"></canvas>
+</div>
+
+<div class="card">
+    <h3>Recent Pipeline Entries</h3>
+    {% if entries %}
+    <table>
+        <thead>
+            <tr>
+                <th>Date</th>
+                <th>USD to BDT</th>
+                <th>EUR to BDT</th>
+                <th>Source</th>
+            </tr>
+        </thead>
+        <tbody>
+            {% for row in entries %}
+            <tr>
+                <td>{{ row.entry_date }}</td>
+                <td>{{ row.usd_to_bdt }}</td>
+                <td>{{ row.eur_to_bdt }}</td>
+                <td>{{ row.source }}</td>
+            </tr>
+            {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p class="muted">No pipeline entries yet.</p>
+    {% endif %}
+</div>
+
+<script>
+const pipelineCtx = document.getElementById('pipelineChart');
+if (pipelineCtx) {
+    new Chart(pipelineCtx, {
+        type: 'line',
+        data: {
+            labels: {{ labels|tojson }},
+            datasets: [
+                {
+                    label: 'USD to BDT',
+                    data: {{ usd_values|tojson }},
+                    borderColor: '#2563eb',
+                    tension: 0.2
+                },
+                {
+                    label: 'EUR to BDT',
+                    data: {{ eur_values|tojson }},
+                    borderColor: '#10b981',
+                    tension: 0.2
+                }
+            ]
+        }
+    });
+}
+</script>
+{% endblock %}
+

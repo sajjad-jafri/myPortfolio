@@ -1,0 +1,127 @@
+{% extends "base.html" %}
+{% block title %}Contact | Python Portfolio{% endblock %}
+{% block content %}
+<style>
+    .contact-hero {
+        border: 1px solid #bfdbfe;
+        border-radius: 14px;
+        padding: 22px;
+        background: linear-gradient(120deg, #eff6ff, #eef2ff 58%, #ecfeff);
+        margin-bottom: 24px;
+    }
+    .contact-kicker {
+        margin: 0 0 8px;
+        color: #1d4ed8;
+        font-weight: 700;
+    }
+    .contact-title {
+        margin: 0;
+        font-size: 33px;
+    }
+    .contact-sub {
+        margin: 10px 0 0;
+        color: #334155;
+        max-width: 780px;
+    }
+    .contact-layout {
+        display: grid;
+        grid-template-columns: minmax(240px, 1fr) minmax(360px, 1.35fr);
+        gap: 18px;
+    }
+    .contact-info {
+        border: 1px solid #ddd6fe;
+        border-radius: 14px;
+        padding: 18px;
+        background: linear-gradient(145deg, #f5f3ff, #eef2ff);
+    }
+    .contact-points {
+        list-style: none;
+        margin: 12px 0 0;
+        padding: 0;
+        display: grid;
+        gap: 10px;
+    }
+    .contact-points li {
+        padding: 10px 12px;
+        border-radius: 10px;
+        border: 1px solid #c4b5fd;
+        background: rgba(255, 255, 255, 0.72);
+    }
+    .contact-form-card {
+        border: 1px solid #dbeafe;
+        border-radius: 14px;
+        padding: 18px;
+        background: linear-gradient(160deg, #ffffff, #f8fbff);
+    }
+    .contact-form-card label {
+        display: block;
+        margin-top: 10px;
+        margin-bottom: 4px;
+        font-weight: 600;
+        color: #1e293b;
+    }
+    .contact-form-card input,
+    .contact-form-card textarea {
+        border: 1px solid #cbd5e1;
+        border-radius: 9px;
+        padding: 10px;
+        margin: 0;
+        background: #ffffff;
+    }
+    .contact-form-card textarea {
+        resize: vertical;
+    }
+    .contact-form-card button {
+        margin-top: 14px;
+        width: auto;
+        min-width: 180px;
+        padding: 10px 16px;
+        border-radius: 9px;
+        background: linear-gradient(90deg, #2563eb, #7c3aed);
+        box-shadow: 0 8px 18px rgba(79, 70, 229, 0.22);
+    }
+    .contact-form-card button:hover {
+        filter: brightness(1.05);
+    }
+    @media (max-width: 920px) {
+        .contact-layout {
+            grid-template-columns: 1fr;
+        }
+        .contact-title {
+            font-size: 28px;
+        }
+    }
+</style>
+
+<section class="contact-hero">
+    <p class="contact-kicker">Let's Build Something Useful</p>
+    <h1 class="contact-title">Start Your Project Conversation</h1>
+    <p class="contact-sub">Share your idea, data challenge, or business workflow. I will review it and suggest a practical Python solution with clear next steps.</p>
+</section>
+
+<section class="contact-layout">
+    <aside class="contact-info">
+        <h2>What Happens Next</h2>
+        <ul class="contact-points">
+            <li>I review your message and business requirements.</li>
+            <li>I reply with a suggested plan and timeline.</li>
+            <li>We align on scope, then start delivery.</li>
+        </ul>
+        <p class="muted" style="margin-top: 14px;">Your details are stored securely for follow-up and can also be forwarded to my email when SMTP is configured.</p>
+    </aside>
+
+    <form method="post" class="contact-form-card">
+        <label for="name">Name</label>
+        <input id="name" type="text" name="name" required>
+
+        <label for="email">Email</label>
+        <input id="email" type="email" name="email" required>
+
+        <label for="message">Message</label>
+        <textarea id="message" name="message" rows="7" required></textarea>
+
+        <button type="submit">Send Project Message</button>
+    </form>
+</section>
+{% endblock %}
+
